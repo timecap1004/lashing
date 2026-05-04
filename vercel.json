@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "web-app-db.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "server.js"
+    },
+    {
+      "src": "/web-app-db.html",
+      "dest": "web-app-db.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "web-app-db.html"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  }
+}
